@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         giftOpen: false,
         audio: document.getElementById('bg-music')
     };
-    const TOTAL = 5;
+    const TOTAL = 6;
 
     /* ─── Sections & Dots Progress ────────────────────────────────────────── */
     const sections = Array.from(document.querySelectorAll('.section'));
@@ -30,6 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Scroll section back to top on navigate
         sections[idx]?.scrollTo({ top: 0, behavior: 'instant' });
+
+        if (idx === 2) initPolaroidStack();
     };
 
     dots.forEach(dot => dot.addEventListener('click', () => {
@@ -119,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
             this.speed = 0.5 + Math.random() * 1.2;
             this.drift = (Math.random() - 0.5) * 0.4;
             this.alpha = 0.15 + Math.random() * 0.25;
-            this.color = ['#e9d5ff', '#c084fc', '#f3e8ff', '#a855f7'][Math.floor(Math.random() * 4)];
+            this.color = ['#ffd6eb', '#ff80b3', '#ffe6f0', '#ff4d94'][Math.floor(Math.random() * 4)];
         }
 
         draw() {
@@ -152,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const triggerBurst = (x, y, count = 30, type = 'spark') => {
-        const colors = ['#a855f7', '#c084fc', '#e9d5ff', '#ffeb99', '#ffffff'];
+        const colors = ['#ff4d94', '#ff80b3', '#ffd6eb', '#ffeb99', '#ffffff'];
         for (let i = 0; i < count; i++) {
             const color = colors[Math.floor(Math.random() * colors.length)];
             particles.push(new Particle(x, y, color, type));
@@ -387,13 +389,14 @@ document.addEventListener('DOMContentLoaded', () => {
         polaroidsLoaded = true;
 
         const media = [
-            { type: 'image', src: 'assets/img1.jpeg', label: '🩷' },
-            { type: 'image', src: 'assets/img2.jpeg', label: '🩷' },
-            { type: 'image', src: 'assets/img3.jpeg', label: '🩷' },
-            { type: 'image', src: 'assets/img4.jpeg', label: '🩷' },
-            { type: 'image', src: 'assets/img5.jpeg', label: '🩷' },
-            { type: 'image', src: 'assets/img6.jpeg', label: '🩷' },
-            { type: 'image', src: 'assets/img7.jpeg', label: '🩷' }
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.51.59 (1).jpeg', label: '🩷' },
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.51.59 (2).jpeg', label: '🩷' },
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.51.59.jpeg', label: '🩷' },
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.52.00 (1).jpeg', label: '🩷' },
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.52.00.jpeg', label: '🩷' },
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.52.09 (1).jpeg', label: '🩷' },
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.52.09.jpeg', label: '🩷' },
+            { type: 'image', src: 'assets/WhatsApp Image 2026-12-25 at 20.52.10.jpeg', label: '🩷' }
         ];
 
         media.forEach((item, idx) => {
@@ -581,7 +584,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnGalleryNext = document.getElementById('btn-gallery-next');
     if (btnGalleryNext) {
         btnGalleryNext.addEventListener('click', () => {
-            goTo(2);
+            goTo(3);
         });
     }
 
@@ -695,7 +698,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('touchend', endCut);
 
     btnCakeNext.addEventListener('click', () => {
-        goTo(3);
+        goTo(4);
     });
 
     /* ─── Music Player (YouTube IFrame API with Local Audio Fallback) ────── */
@@ -936,7 +939,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.getElementById('btn-to-gift').addEventListener('click', () => {
-        goTo(4);
+        goTo(5);
     });
 
     /* ─── Section 5: Premium Gift Box & 3D Tilt ───────────────────────────── */
